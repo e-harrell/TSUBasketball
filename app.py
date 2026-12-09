@@ -9,12 +9,12 @@ home_page = st.Page(
 )
 opponent_map_page = st.Page(
     page="pages/opponent_map.py", 
-    title="Opponent Locations", 
+    title="Opponent Locations Map", 
     icon=":material/map:"
 )
 game_stats_page = st.Page(
     page="pages/game_stats.py", 
-    title="Game Statistics", 
+    title="Game Statistics and Map", 
     icon=":material/trending_up:"
 )
 team_stats_page = st.Page(
