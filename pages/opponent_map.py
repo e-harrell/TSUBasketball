@@ -35,7 +35,7 @@ deck = pdk.Deck(map_style='road',
     initial_view_state=view_state,
     tooltip={"text": "{Opponent}"},  # Use \n for new lines
 )
-st.title("Opponent Map")
+st.title("Opponent Locations Map")
 st.write("Locations of Opponents for the 2025-26 Season")
 st.pydeck_chart(deck)
 
