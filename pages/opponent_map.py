@@ -5,7 +5,7 @@ import numpy as np
 
 #  Prepare your data
 df = pd.read_csv(r'C:\Users\E_A_H\OneDrive\Desktop\data science projects\TSUbasketball\TSUdata.csv')
-mapdata=df[['Opponent', 'Opponent_Latitude', 'Opponent_Longitude']]
+mapdata=df[['Opponent', 'Opp_city','Opp_state','Opponent_Latitude', 'Opponent_Longitude', 'Opponent']]
 
 # create distinct coordinates with jittering to keep from having the exact same coordinates 
 # for 2 different schools in the same city
@@ -14,7 +14,6 @@ jitter_amount = 0.0005
 
 mapdata["latitude"] = mapdata["Opponent_Latitude"] + np.random.normal(0, jitter_amount, size=len(mapdata))
 mapdata["longitude"] = mapdata["Opponent_Longitude"] + np.random.normal(0, jitter_amount, size=len(mapdata))
-
 
 #  Create a Pydeck layer
 layer = pdk.Layer(
@@ -26,14 +25,14 @@ layer = pdk.Layer(
     pickable=True,  # Required for tooltips to work
    )
 
-# 3. Define the view state
+#  Define the view state
 view_state = pdk.ViewState(latitude=39.8283, longitude=-98.5795, zoom=3.5)
 
-# 4. Configure the tooltip and render the chart
+#  Configure the tooltip and render the chart
 deck = pdk.Deck(map_style='road',
     layers=[layer],
     initial_view_state=view_state,
-    tooltip={"text": "{Opponent}"},  # Use \n for new lines
+    tooltip={"text": "{Opponent} \n {Opp_city}, {Opp_state}"},  # Use \n for new lines
 )
 st.title("Opponent Locations Map")
 st.write("Locations of Opponents for the 2025-26 Season")
