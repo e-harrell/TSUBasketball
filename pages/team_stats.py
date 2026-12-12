@@ -2,6 +2,9 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import altair as alt
+import plotly.express as px
+
+#set page title and width
 st.set_page_config(page_title="Team Statistics", layout="wide")
 st.title("Team Statistics")
 
@@ -40,31 +43,18 @@ if chart_choice == "Game Points":
     st.altair_chart(chart, width='stretch')
     st.text(f"During the 2025-26 season, the TSU men's basketball team scored an average of {int(np.mean(df['TSU score']))} points per game while their opponent scored an average of {int(np.mean(df['Opponent score']))} points per game. The highest score for TSU was {max(df['TSU score'])} points which occurred on {df.loc[df['TSU score'].idxmax(), 'Date']} against {df.loc[df['TSU score'].idxmax(), 'Opponent']}. The highest score by an opponent was {max(df['Opponent score'])} points which occurred on {df.loc[df['Opponent score'].idxmax(), 'Date']} by {df.loc[df['Opponent score'].idxmax(), 'Opponent']}. TSU's lowest score was {min(df['TSU score'])} points on {df.loc[df['TSU score'].idxmin(), 'Date']} against {df.loc[df['TSU score'].idxmin(), 'Opponent']}. The lowest score of TSU opponents was {min(df['Opponent score'])} points on {df.loc[df['Opponent score'].idxmin(), 'Date']} by {df.loc[df['Opponent score'].idxmin(), 'Opponent']}.")
 elif chart_choice == "Assists":
-    st.subheader("Assists")
-    df['TSU assists'] = df['TSU_AST']
+    df['TSU assists']=df['TSU_AST']
     df['Opponent assists']=df['Opp_AST']
-    columns_to_plot = ["TSU assists", "Opponent assists"]
-    custom_colors = ["#171796", "#DC143C"]
-    chart = (
-        alt.Chart(df)
-        .transform_fold(
-            columns_to_plot,
-            as_=["Metric", "Value"]
-        )
-        .mark_line(point=True)
-        .encode(
-            x=alt.X("Date:T", title="Date of Game"),
-            y=alt.Y("Value:Q", title="Assists"),
-            color=alt.Color(
-                "Metric:N",
-                scale=alt.Scale(domain=columns_to_plot, range=custom_colors),
-                legend=alt.Legend(title="Assists")
-            ),
-            tooltip=[alt.Tooltip("Date:T", title="Date", format="%b %d, %Y"),
-                alt.Tooltip("Metric:N", title="Category"),
-                alt.Tooltip("Value:Q", title="Assists")]))
-    st.altair_chart(chart, width='stretch')
-    st.text(f"During the 2025-26 season, the TSU men's basketball team had an average of {int(np.mean(df['TSU assists']))} assists per game while their opponent had an average of {int(np.mean(df['Opponent assists']))} assists per game. The highest number of TSU assists was on {df.loc[df['TSU assists'].idxmax(), 'Date']} when {max(df['TSU assists'])} assists were made against {df.loc[df['TSU assists'].idxmax(), 'Opponent']}. The highest number of assists by an opponent was {max(df['Opponent assists'])} assists made on {df.loc[df['Opponent assists'].idxmax(), 'Date']} by {df.loc[df['Opponent assists'].idxmax(), 'Opponent']}. TSU's lowest number of assists in a game was {min(df['TSU assists'])} assists on {df.loc[df['TSU assists'].idxmin(), 'Date']} against {df.loc[df['TSU assists'].idxmin(), 'Opponent']}. The lowest number of assists by TSU opponents was {min(df['Opponent assists'])} assists on {df.loc[df['Opponent assists'].idxmin(), 'Date']} by {df.loc[df['Opponent assists'].idxmin(), 'Opponent']}.")
+    st.subheader("Assists")
+    fig = px.scatter(
+    df, 
+    x='Date', 
+    y=[df['TSU assists'], df['Opponent assists']],
+    labels={"variable": "Category","Date": "Date", "value": "Assists", }
+    )
+    fig.update_traces(textposition="top center").update_xaxes(tickangle=45)
+    st.plotly_chart(fig, config = {'scrollZoom': False})
+    st.text(f"During the 2025-26 season, the TSU men's basketball team had an average of {int(np.mean(df['TSU_AST']))} assists per game while their opponent had an average of {int(np.mean(df['Opp_AST']))} assists per game. The highest number of TSU assists was on {df.loc[df['TSU_AST'].idxmax(), 'Date']} when {max(df['TSU_AST'])} assists were made against {df.loc[df['TSU_AST'].idxmax(), 'Opponent']}. The highest number of assists by an opponent was {max(df['Opp_AST'])} assists made on {df.loc[df['Opp_AST'].idxmax(), 'Date']} by {df.loc[df['Opp_AST'].idxmax(), 'Opponent']}. TSU's lowest number of assists in a game was {min(df['TSU_AST'])} assists on {df.loc[df['TSU_AST'].idxmin(), 'Date']} against {df.loc[df['TSU_AST'].idxmin(), 'Opponent']}. The lowest number of assists by TSU opponents was {min(df['Opp_AST'])} assists on {df.loc[df['Opp_AST'].idxmin(), 'Date']} by {df.loc[df['Opp_AST'].idxmin(), 'Opponent']}.")
 elif chart_choice == "Rebounds":
     st.subheader("Rebounds")
     df['TSU rebounds'] = df['TSU_RB']
@@ -145,9 +135,9 @@ elif chart_choice == "Steals":
     st.text(f"During the 2025-26 season, the TSU men's basketball team had an average of {int(np.mean(df['TSU steals']))} steals per game while their opponent scored an average of {int(np.mean(df['Opponent steals']))} steals per game. The highest number of steals for TSU was {max(df['TSU steals'])} steals which occurred on {df.loc[df['TSU steals'].idxmax(), 'Date']} against {df.loc[df['TSU steals'].idxmax(), 'Opponent']}. The highest number of steals by an opponent was {max(df['Opponent steals'])} steals which occurred on {df.loc[df['Opponent steals'].idxmax(), 'Date']} by {df.loc[df['Opponent steals'].idxmax(), 'Opponent']}. TSU's lowest number of steals was {min(df['TSU steals'])} steals on {df.loc[df['TSU steals'].idxmin(), 'Date']} against {df.loc[df['TSU steals'].idxmin(), 'Opponent']}. The lowest number of steals by TSU opponents was {min(df['Opponent steals'])} steals on {df.loc[df['Opponent steals'].idxmin(), 'Date']} by {df.loc[df['Opponent steals'].idxmin(), 'Opponent']}.")
 elif chart_choice == "Field Goal Percentage":
     st.subheader("Field Goal (FG) Percentage")
-    df['TSU FG Percentage']=df['TSU_FG_PCT']*100
-    df['Opponent FG Percentage']=df['Opp_FG_PCT']*100
-    columns_to_plot = ["TSU FG Percentage", "Opponent FG Percentage"]
+    df['TSU FG %']=df['TSU_FG_PCT']*100
+    df['Opponent FG %']=df['Opp_FG_PCT']*100
+    columns_to_plot = ["TSU FG %", "Opponent FG %"]
     custom_colors = ["#171796", "#DC143C"]
     chart = (
         alt.Chart(df)
@@ -168,7 +158,7 @@ elif chart_choice == "Field Goal Percentage":
                 alt.Tooltip("Metric:N", title="Category"),
                alt.Tooltip("Value:Q", title="Value")]))
     st.altair_chart(chart, width='stretch')
-    st.write(f"The average field goal percentage for the TSU basketball team during the 2025-26 season was {np.round(np.mean(df['TSU FG Percentage']),1)}% for each game compared to  {np.round(np.mean(df['Opponent FG Percentage']),1)}% for their opponents. TSU's highest field goal percentage came on {df.loc[df['TSU FG Percentage'].idxmax(), 'Date']} when {max(df['TSU FG Percentage'])}% of field goals were made against {df.loc[df['TSU FG Percentage'].idxmax(), 'Opponent']}. TSU's lowest field goal percentage came on {df.loc[df['TSU FG Percentage'].idxmin(), 'Date']} when {min(df['TSU FG Percentage'])}% of field goals were made against {df.loc[df['TSU FG Percentage'].idxmin(), 'Opponent']}. The highest field goal percentage for TSU Opponents was {max(df['Opponent FG Percentage'])}% by {df.loc[df['Opponent FG Percentage'].idxmax(), 'Opponent']} on {df.loc[df['Opponent FG Percentage'].idxmax(), 'Date']}. The lowest field goal percentage by TSU opponents was {min(df["Opponent FG Percentage"])}% by {df.loc[df['Opponent FG Percentage'].idxmin(), "Opponent"]} and occurred on {df.loc[df['Opponent FG Percentage'].idxmin(), 'Date']}.")
+    st.write(f"The average field goal percentage for the TSU basketball team during the 2025-26 season was {np.round(np.mean(df['TSU FG %']),1)}% for each game compared to  {np.round(np.mean(df['Opponent FG %']),1)}% for their opponents. TSU's highest field goal percentage came on {df.loc[df['TSU FG %'].idxmax(), 'Date']} when {max(df['TSU FG %'])}% of field goals were made against {df.loc[df['TSU FG %'].idxmax(), 'Opponent']}. TSU's lowest field goal percentage came on {df.loc[df['TSU FG %'].idxmin(), 'Date']} when {min(df['TSU FG %'])}% of field goals were made against {df.loc[df['TSU FG %'].idxmin(), 'Opponent']}. The highest field goal percentage for TSU Opponents was {max(df['Opponent FG %'])}% by {df.loc[df['Opponent FG %'].idxmax(), 'Opponent']} on {df.loc[df['Opponent FG %'].idxmax(), 'Date']}. The lowest field goal percentage by TSU opponents was {min(df["Opponent FG %"])}% by {df.loc[df['Opponent FG %'].idxmin(), "Opponent"]} and occurred on {df.loc[df['Opponent FG %'].idxmin(), 'Date']}.")
 elif chart_choice == "3-Point Percentage":
     st.subheader("3-Point Percentage")
     df['TSU 3-Point %']=df['TSU_FG3_PCT']*100
