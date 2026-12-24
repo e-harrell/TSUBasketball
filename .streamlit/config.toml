@@ -18,5 +18,5 @@ font = "serif"
 baseFontSize = 16
 
 [theme.sidebar]
-backgroundColor="#171796"
+backgroundColor="#4169E1"
 textColor = "#FAFAFA"
