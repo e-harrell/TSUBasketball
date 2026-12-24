@@ -24,7 +24,7 @@ selected_date = st.selectbox(
 selected_row=df_stats[df_stats['Date'] == selected_date]
 
 #generate game statistics table
-Labels_list=['Score', 'Assists', 'Rebounds', 'Blocks', 'Steals', 'Field Goal %', '3-point %', 'Free Throw %']
+Labels_list=['Game Points', 'Assists', 'Rebounds', 'Blocks', 'Steals', 'Field Goal %', '3-point %', 'Free Throw %']
 selected_row['TSU_FG_PCT']=np.round(selected_row['TSU_FG_PCT']*100,1)
 selected_row['Opp_FG_PCT']=np.round(selected_row['Opp_FG_PCT']*100,1)
 selected_row['TSU_FG3_PCT']=np.round(selected_row['TSU_FG3_PCT']*100,1)
@@ -52,7 +52,7 @@ fig = go.Figure(data=[go.Table(
     line_color='darkslategray',
     fill_color='royalblue',
     align=['left'],
-    font=dict(color='white', size=14)
+    font=dict(color='white', size=14),height=40
   ),
   cells=dict(
     values=[
@@ -65,16 +65,16 @@ fig = go.Figure(data=[go.Table(
     font = dict(color = 'darkslategray', size = 14)
     ))
 ])
-fig.update_traces(columnwidth=[0.5, 1, 1], selector=dict(type="table"))
+fig.update_traces(columnwidth=[0.5, 1, 1], selector=dict(type="table")).update_layout(margin=dict(l=10, r=10, t=10, b=10))
+
 # Group statistics table and map inside a container
 with st.container(border=True):
-  st.subheader("Game Statistics and Map")
   col1, col2 = st.columns([0.7, 0.3])
 
   with col1:
     st.text("Game Statistics")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
   with col2:
-    st.text("Game Map")
+    st.text("Map of Game Location")
     st.map(selected_row, latitude="lat", longitude="lon", width='stretch')
